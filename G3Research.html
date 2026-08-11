@@ -1,0 +1,379 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>EBARANGAY - Digital Governance</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+        }
+
+        :root {
+            --dark-blue: #0A2463;
+            --mid-blue: #1E3A8A;
+            --light-blue: #EFF6FF;
+            --accent-red: #DC2626;
+            --accent-grad: linear-gradient(90deg, #B91C1C, #F87171);
+            --text-white: #FFFFFF;
+            --text-gray: #64748B;
+            --border-red: #EF4444;
+        }
+
+        body {
+            line-height: 1.6;
+        }
+
+        /* Hero Section */
+        .hero {
+            background: linear-gradient(135deg, var(--dark-blue), var(--mid-blue));
+            color: var(--text-white);
+            padding: 2rem 5rem;
+            min-height: 100vh;
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* Navigation */
+        nav {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            margin-bottom: 6rem;
+        }
+
+        .logo {
+            font-size: 1.8rem;
+            font-weight: 700;
+            color: var(--text-white);
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2rem;
+            align-items: center;
+            list-style: none;
+        }
+
+        .nav-links a {
+            color: var(--text-white);
+            text-decoration: none;
+            font-weight: 500;
+            transition: opacity 0.3s;
+        }
+
+        .nav-links a:hover {
+            opacity: 0.8;
+        }
+
+        .btn-download {
+            background: var(--accent-grad);
+            padding: 0.75rem 2rem;
+            border-radius: 999px;
+            font-weight: 600;
+            border: none;
+            color: white;
+            cursor: pointer;
+        }
+
+        /* Hero Content */
+        .hero-content {
+            text-align: center;
+            max-width: 900px;
+            margin: 0 auto;
+        }
+
+        .hero-tag {
+            color: #FBBF24;
+            font-size: 1.2rem;
+            margin-bottom: 1rem;
+        }
+
+        .hero h1 {
+            font-size: 3.5rem;
+            line-height: 1.2;
+            margin-bottom: 1.5rem;
+        }
+
+        .hero p {
+            font-size: 1.2rem;
+            color: #BFDBFE;
+            margin-bottom: 3rem;
+        }
+
+        .hero-buttons {
+            display: flex;
+            gap: 1.5rem;
+            justify-content: center;
+        }
+
+        .btn-primary {
+            background: var(--accent-grad);
+            color: white;
+            padding: 0.9rem 2.2rem;
+            border-radius: 999px;
+            border: none;
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        .btn-secondary {
+            background: rgba(219, 39, 39, 0.2);
+            color: white;
+            padding: 0.9rem 2.2rem;
+            border-radius: 999px;
+            border: 1px solid rgba(255,255,255,0.2);
+            font-size: 1rem;
+            font-weight: 600;
+            cursor: pointer;
+        }
+
+        /* Section Base */
+        .section {
+            padding: 5rem 5rem;
+            text-align: center;
+        }
+
+        .section-title {
+            font-size: 2.5rem;
+            color: var(--dark-blue);
+            margin-bottom: 0.5rem;
+        }
+
+        .section-subtitle {
+            color: var(--text-gray);
+            margin-bottom: 3rem;
+        }
+
+        /* Features Grid */
+        .features-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .feature-card {
+            border: 2px solid var(--border-red);
+            border-radius: 12px;
+            padding: 2.5rem 1.5rem;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        .feature-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(220, 38, 38, 0.15);
+        }
+
+        .icon-circle {
+            width: 60px;
+            height: 60px;
+            margin: 0 auto 1.5rem;
+            background: var(--accent-grad);
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            color: white;
+            font-size: 1.5rem;
+        }
+
+        .feature-card h3 {
+            color: var(--dark-blue);
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .feature-card p {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* Services Section */
+        .services {
+            background: var(--light-blue);
+        }
+
+        .services-grid {
+            display: grid;
+            grid-template-columns: repeat(3, 1fr);
+            gap: 2rem;
+        }
+
+        .service-card {
+            background: white;
+            border-radius: 12px;
+            padding: 2.5rem 1.5rem;
+            box-shadow: 0 2px 8px rgba(0,0,0,0.04);
+            border: 2px solid transparent;
+            height: 100%;
+            transition: all 0.3s ease;
+            cursor: pointer;
+        }
+
+        /* ✅ FLOAT ANIMATION - Gaya ng Features */
+        .service-card:hover {
+            transform: translateY(-5px);
+            box-shadow: 0 10px 25px rgba(220, 38, 38, 0.15);
+        }
+
+        .service-card.highlight {
+            border-color: #FECACA;
+        }
+
+        .service-card h3 {
+            color: var(--dark-blue);
+            font-size: 1.25rem;
+            margin-bottom: 1rem;
+        }
+
+        .service-card p {
+            color: var(--text-gray);
+            font-size: 0.95rem;
+            line-height: 1.7;
+        }
+
+        /* Responsive */
+        @media(max-width: 1024px) {
+            .features-grid, .services-grid {
+                grid-template-columns: repeat(2, 1fr);
+            }
+        }
+
+        @media(max-width: 640px) {
+            .features-grid, .services-grid {
+                grid-template-columns: 1fr;
+            }
+            .hero h1 {
+                font-size: 2rem;
+            }
+            .hero, .section {
+                padding: 2rem 1.5rem;
+            }
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Hero Section -->
+    <section class="hero">
+        <nav>
+            <div class="logo">EBARANGAY</div>
+            <ul class="nav-links">
+                <li><a href="#">HOME</a></li>
+                <li><a href="#">BARANGAY SERVICES</a></li>
+                <li><a href="#">ABOUT US</a></li>
+                <li><a href="#">CONTACT US</a></li>
+                <li><a href="#">BARANGAYS ▾</a></li>
+                <li><button class="btn-download">DOWNLOAD APP</button></li>
+            </ul>
+        </nav>
+
+        <div class="hero-content">
+            <p class="hero-tag">AI-Powered Solutions</p>
+            <h1>Empowering Barangays Through Digital Governance</h1>
+            <p>A cloud-based and secured digital platform designed to modernize barangay operations</p>
+            <div class="hero-buttons">
+                <button class="btn-primary">DOWNLOAD APP</button>
+                <button class="btn-secondary">EXPLORE SERVICES</button>
+            </div>
+        </div>
+    </section>
+
+    <!-- Key Features Section -->
+    <section class="section">
+        <h2 class="section-title">KEY FEATURES</h2>
+        <p class="section-subtitle">Powerful tools designed to transform barangay governance</p>
+        
+        <div class="features-grid">
+            <!-- Card 1 -->
+            <div class="feature-card">
+                <div class="icon-circle">💻</div>
+                <h3>EBARANGAY Desktop</h3>
+                <p>Comprehensive Windows desktop application for barangay officials. Manage records, process documents, generate reports, and oversee all barangay operations from a centralized system.</p>
+            </div>
+            <!-- Card 2 -->
+            <div class="feature-card">
+                <div class="icon-circle">📱</div>
+                <h3>Mobile App</h3>
+                <p>Access barangay services anytime, anywhere through our mobile application. Submit requests, track applications, and receive notifications directly on your smartphone.</p>
+            </div>
+            <!-- Card 3 -->
+            <div class="feature-card">
+                <div class="icon-circle">🎥</div>
+                <h3>AI-Powered Surveillance</h3>
+                <p>Real-time surveillance feature monitoring public areas using smart cameras to detect crowds, vehicles, and plate numbers. AI-powered technology enhancing safety and response efficiency for the community.</p>
+            </div>
+            <!-- Card 4 -->
+            <div class="feature-card">
+                <div class="icon-circle">📍</div>
+                <h3>Tanod GPS Tracking</h3>
+                <p>Real-time GPS tracking system displaying each tanod's live location on a map. Monitor patrol coverage, ensure safety visibility, and respond quickly to incidents across the barangay.</p>
+            </div>
+            <!-- Card 5 -->
+            <div class="feature-card">
+                <div class="icon-circle">🪪</div>
+                <h3>Barangay Digital ID</h3>
+                <p>Secure digital identification system for all barangay residents. Unique digital IDs enable quick verification, seamless access to services, and secure authentication for all barangay transactions.</p>
+            </div>
+            <!-- Card 6 -->
+            <div class="feature-card">
+                <div class="icon-circle">🔗</div>
+                <h3>Blockchain Technology</h3>
+                <p>Secure and transparent record-keeping using blockchain technology. Immutable data storage ensures integrity of barangay records, certificates, and transactions with tamper-proof verification.</p>
+            </div>
+        </div>
+    </section>
+
+    <!-- Services Section -->
+    <section class="services section">
+        <h2 class="section-title">BARANGAY SERVICES</h2>
+        <p class="section-subtitle">Comprehensive digital services for efficient barangay management</p>
+        
+        <div class="services-grid">
+            <!-- Card 1 -->
+            <div class="service-card highlight">
+                <div class="icon-circle">⚙️</div>
+                <h3>Barangay Clearances</h3>
+                <p>Issuance of barangay clearance, certificate of indigency, or certificate of residency for residents' official transactions.</p>
+            </div>
+            <!-- Card 2 -->
+            <div class="service-card">
+                <div class="icon-circle">🏪</div>
+                <h3>Business Permits</h3>
+                <p>Application and renewal of barangay business permits for local establishments and entrepreneurs.</p>
+            </div>
+            <!-- Card 3 -->
+            <div class="service-card">
+                <div class="icon-circle">📄</div>
+                <h3>Blotters</h3>
+                <p>Recording of incidents, complaints, or community disputes reported to the barangay for documentation and resolution.</p>
+            </div>
+            <!-- Card 4 -->
+            <div class="service-card">
+                <div class="icon-circle">⚠️</div>
+                <h3>Complaints</h3>
+                <p>Formal filing of grievances or issues by residents for mediation and barangay action.</p>
+            </div>
+            <!-- Card 5 -->
+            <div class="service-card">
+                <div class="icon-circle">📅</div>
+                <h3>Special Permits</h3>
+                <p>Application for special event or activity permits within the barangay (e.g., public gatherings, fiestas, or road closures).</p>
+            </div>
+            <!-- Card 6 -->
+            <div class="service-card">
+                <div class="icon-circle">🐾</div>
+                <h3>Pet Registrations</h3>
+                <p>Registration of household pets for barangay records, vaccination monitoring, and issuance of pet identification.</p>
+            </div>
+        </div>
+    </section>
+
+</body>
+</html>
