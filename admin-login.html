@@ -11,6 +11,8 @@
   <link rel="stylesheet" href="dashboard.css">
 </head>
 <body class="no-sidebar">
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+<script src="supabase.js"></script>
   <div class="admin-login-wrap">
     <div class="admin-login-card">
       <div class="badge">Staff Access Only</div>
@@ -37,8 +39,7 @@
   </div>
 
   <script>
-    // Demo-only staff account. In production this checks against the
-    // "staff" table in MySQL via a Java Servlet instead of a hardcoded value.
+
     const STAFF_ACCOUNT = { email: 'staff@barangay.gov', password: 'admin123', name: 'Staff Account' };
 
     document.getElementById('admin-login-form').addEventListener('submit', function (e) {
