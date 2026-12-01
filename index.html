@@ -31,7 +31,7 @@
     </div>
   </nav>
 
-  <!-- HOME -->
+
   <div id="home" class="page active">
     <section class="hero">
       <div class="hero-label">City of General Trias, Cavite</div>
@@ -48,7 +48,7 @@
 
     <div class="stats">
       <div class="stat-item">
-        <div class="stat-value">8</div>
+        <div class="stat-value">7</div>
         <div class="stat-label">Document types available</div>
       </div>
       <div class="stat-item">
@@ -57,7 +57,7 @@
       </div>
       <div class="stat-item">
         <div class="stat-value">Digital</div>
-        <div class="stat-label">Records & e-notifications</div>
+        <div class="stat-label">Records</div>
       </div>
     </div>
 
@@ -73,47 +73,42 @@
           </p>
         </div>
       </div>
-
       <div class="services-grid">
-        <div class="service-card">
-          <div class="service-num">01</div>
+        <div class="service-card" onclick="startRequest('Barangay Certification / Clearance')">
           <div class="service-title">Barangay Certification / Clearance</div>
           <p class="service-desc">General-purpose proof of residency for employment, school, or transactions.</p>
         </div>
-        <div class="service-card">
-          <div class="service-num">02</div>
-          <div class="service-title">Senior Citizen / PWD / Solo Parent Certification</div>
-          <p class="service-desc">Certification supporting benefits and discounts for qualified residents.</p>
+        <div class="service-card" onclick="startRequest('Senior Citizen Certification')">
+          <div class="service-title">Senior Citizen Certification</div>
+          <p class="service-desc">For Senior Citizen ID application (OSCA).</p>
         </div>
-        <div class="service-card">
-          <div class="service-num">03</div>
+        <div class="service-card" onclick="startRequest('PWD Certification')">
+          <div class="service-title">PWD Certification</div>
+          <p class="service-desc">For Person with Disability ID application.</p>
+        </div>
+        <div class="service-card" onclick="startRequest('Solo Parent Certification')">
+          <div class="service-title">Solo Parent Certification</div>
+          <p class="service-desc">For Solo Parent ID under RA 11861.</p>
+        </div>
+        <div class="service-card" onclick="startRequest('Certificate of Indigency')">
           <div class="service-title">Certificate of Indigency</div>
-          <p class="service-desc">For residents applying for financial, medical, or educational assistance.</p>
+          <p class="service-desc">For medical, educational, legal, or burial assistance.</p>
         </div>
-        <div class="service-card">
-          <div class="service-num">04</div>
+        <div class="service-card" onclick="startRequest('Certificate to File Action (CFA)')">
           <div class="service-title">Certificate to File Action (CFA)</div>
-          <p class="service-desc">Required before filing a case in court, following barangay conciliation.</p>
+          <p class="service-desc">Required before filing a case in court.</p>
         </div>
-        <div class="service-card">
-          <div class="service-num">05</div>
+        <div class="service-card" onclick="startRequest('Certificate to Bar Action (CBA)')">
           <div class="service-title">Certificate to Bar Action (CBA)</div>
-          <p class="service-desc">Confirms a dispute has gone through the barangay's conciliation process.</p>
+          <p class="service-desc">Bars complainant from filing the same action.</p>
         </div>
-        <div class="service-card">
-          <div class="service-num">06</div>
+        <div class="service-card" onclick="startRequest('Certificate to Bar Counter-Claim (CBC)')">
           <div class="service-title">Certificate to Bar Counter-Claim (CBC)</div>
-          <p class="service-desc">Issued for counter-claims arising from barangay-level disputes.</p>
+          <p class="service-desc">Bars respondent from filing a counter-claim.</p>
         </div>
-        <div class="service-card">
-          <div class="service-num">07</div>
+        <div class="service-card" onclick="startRequest('Barangay Protection Order (BPO)')">
           <div class="service-title">Barangay Protection Order (BPO)</div>
-          <p class="service-desc">Emergency protection request for victims of abuse within the barangay.</p>
-        </div>
-        <div class="service-card">
-          <div class="service-num">08</div>
-          <div class="service-title">Facilities & Properties Request</div>
-          <p class="service-desc">Reserve barangay halls, courts, or equipment for community use.</p>
+          <p class="service-desc">Emergency protection under RA 9262.</p>
         </div>
       </div>
     </section>
@@ -155,18 +150,16 @@
         </div>
         <h2 class="section-title">SERVING CORREGIDOR, ONLINE</h2>
         <p class="section-desc" style="margin:0.75rem auto 0; max-width:560px">
-          The E-Document Request System replaces manual, in-person processing with a tracked, digital workflow — built for residents and barangay staff alike.
+
         </p>
       </div>
-
       <div class="about-highlight" style="margin-top:3rem">
         <div class="section-label">ABOUT</div>
         <h2 class="section-title" style="font-size:1.75rem; margin-bottom:0.5rem">WHY IT EXISTS</h2>
         <p class="section-desc" style="max-width:720px">
-          This system lets residents request documents from home, see exactly where a request stands, and get notified the moment it's ready.
+          Barangay Corregidor is committed to providing efficient and accessible services to its residents. This online document request system was developed to streamline the process of obtaining necessary certifications and clearances, reducing the need for in-person visits and long wait times at the barangay hall.
         </p>
       </div>
-
       <div class="location-block">
         <div class="location-badge">📍 Our Location</div>
         <h2 class="section-title" style="font-size:2rem">Barangay Corregidor</h2>
@@ -179,12 +172,10 @@
             <strong>Barangay Corregidor, General Trias, Cavite</strong>
             <span>9VPH+8MV</span>
           </div>
-          <iframe
-            class="map-frame"
+          <iframe class="map-frame"
             src="https://www.google.com/maps?q=9VPH%2B8MV,+General+Trias,+Cavite&output=embed"
             allowfullscreen loading="lazy"
-            referrerpolicy="no-referrer-when-downgrade">
-          </iframe>
+            referrerpolicy="no-referrer-when-downgrade"></iframe>
         </div>
       </div>
     </section>
@@ -199,26 +190,10 @@
           <p class="section-desc">Have a question about a request, or need help in person? Reach us any of these ways.</p>
         </div>
         <div class="contact-grid">
-          <div class="contact-card">
-            <h3>Visit the hall</h3>
-            <p>Barangay Corregidor Hall<br>9VPH+8MV, General Trias, Cavite</p>
-            <span class="contact-tag tag-blue">MON–FRI, 8:00 AM–5:00 PM</span>
-          </div>
-          <div class="contact-card">
-            <h3>Call us</h3>
-            <p>Barangay Hotline<br>(046) 000-0000</p>
-            <span class="contact-tag tag-blue">FOR URGENT CONCERNS</span>
-          </div>
-          <div class="contact-card">
-            <h3>Email us</h3>
-            <p>barangaycorregidor@gentrias.gov.ph</p>
-            <span class="contact-tag tag-green">RESPONSE WITHIN 1–2 DAYS</span>
-          </div>
-          <div class="contact-card">
-            <h3>Message us</h3>
-            <p>Facebook:<br>/BarangayCorregidorOfficial</p>
-            <span class="contact-tag tag-purple">FASTEST FOR QUICK QUESTIONS</span>
-          </div>
+          <div class="contact-card"><h3>Visit the hall</h3><p>Barangay Corregidor Hall<br>9VPH+8MV, General Trias, Cavite</p><span class="contact-tag tag-blue">MON–FRI, 8:00 AM–5:00 PM</span></div>
+          <div class="contact-card"><h3>Call us</h3><p>Barangay Hotline<br>(046) 000-0000</p><span class="contact-tag tag-blue">FOR URGENT CONCERNS</span></div>
+          <div class="contact-card"><h3>Email us</h3><p>barangaycorregidor@gentrias.gov.ph</p><span class="contact-tag tag-green">RESPONSE WITHIN 1–2 DAYS</span></div>
+          <div class="contact-card"><h3>Message us</h3><p>Facebook:<br>/BarangayCorregidorOfficial</p><span class="contact-tag tag-purple">FASTEST FOR QUICK QUESTIONS</span></div>
         </div>
       </div>
       <div class="footer-bottom">
@@ -227,7 +202,7 @@
     </footer>
   </div>
 
-  <!-- REQUEST -->
+
   <div id="request" class="page">
     <div class="form-container">
       <div class="form-header">
@@ -235,36 +210,54 @@
           <span style="width:20px;height:2px;background:var(--gold);margin-right:0.5rem"></span>
           Document Request
         </div>
-        <h1 class="section-title" style="font-size:2.5rem">TELL US WHAT YOU NEED</h1>
+        <h1 class="section-title" style="font-size:2.5rem">FILL UP YOUR REQUEST</h1>
         <p class="section-desc" style="margin:0.5rem auto 0">
-          Fill in your details and the document you're requesting. You can track your request in your profile once it's submitted.
+          Submit your information and supporting proof to request a barangay document.
         </p>
       </div>
 
-      <form class="form-card" onsubmit="handleSubmit(event)">
+      <form class="form-card" id="request-form" onsubmit="handleSubmit(event)">
         <div class="form-group">
           <label>Document Type</label>
-          <select id="req-doctype" required>
+          <select id="req-doctype" required onchange="updateFormFields()">
             <option value="" disabled selected>Select a document</option>
             <option>Barangay Certification / Clearance</option>
-            <option>Senior Citizen / PWD / Solo Parent Certification</option>
+            <option>Senior Citizen Certification</option>
+            <option>PWD Certification</option>
+            <option>Solo Parent Certification</option>
             <option>Certificate of Indigency</option>
             <option>Certificate to File Action (CFA)</option>
             <option>Certificate to Bar Action (CBA)</option>
             <option>Certificate to Bar Counter-Claim (CBC)</option>
             <option>Barangay Protection Order (BPO)</option>
-            <option>Facilities & Properties Request</option>
           </select>
         </div>
 
         <div class="form-row">
           <div class="form-group">
-            <label>First Name</label>
-            <input type="text" id="req-firstname" placeholder="Juan" required />
+            <label>Full Name</label>
+            <input type="text" id="req-fullname" placeholder="Juan Dela Cruz" required />
           </div>
           <div class="form-group">
-            <label>Last Name</label>
-            <input type="text" id="req-lastname" placeholder="Dela Cruz" required />
+            <label>Age</label>
+            <input type="number" id="req-age" placeholder="25" min="1" max="120" />
+          </div>
+        </div>
+
+        <div class="form-row">
+          <div class="form-group">
+            <label>Civil Status</label>
+            <select id="req-civil">
+              <option value="">Select</option>
+              <option>Single</option>
+              <option>Married</option>
+              <option>Widowed</option>
+              <option>Separated</option>
+            </select>
+          </div>
+          <div class="form-group">
+            <label>Contact Number</label>
+            <input type="tel" id="req-contact" placeholder="09XXXXXXXXX" required />
           </div>
         </div>
 
@@ -273,24 +266,15 @@
           <input type="text" id="req-address" placeholder="House no., street, Barangay Corregidor" required />
         </div>
 
-        <div class="form-row">
-          <div class="form-group">
-            <label>Contact Number</label>
-            <input type="tel" id="req-contact" placeholder="09XX XXX XXXX" required />
-          </div>
-          <div class="form-group">
-            <label>Email Address</label>
-            <input type="email" id="req-email" placeholder="you@email.com" required />
-          </div>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="req-email" placeholder="you@email.com" required />
         </div>
 
-        <div class="form-group">
-          <label>Purpose</label>
-          <input type="text" id="req-purpose" placeholder="e.g. Employment requirement, school requirement" />
-        </div>
+        <div id="extra-fields"></div>
 
         <div class="form-group">
-          <label>Upload Supporting ID / Proof (Optional)</label>
+          <label>Upload Supporting ID / Proof</label>
           <div class="file-input-wrap">
             <label class="file-btn" for="file-upload">Choose File</label>
             <input type="file" id="file-upload" onchange="updateFileName(this)" />
@@ -302,17 +286,15 @@
           <span class="btn-text">Submit Request</span>
           <span class="spinner" style="display:none"></span>
         </button>
-        <p class="form-note">You can track your request in your profile once it's submitted.</p>
+        <p class="form-note">You can track your request in your profile once submitted.</p>
       </form>
     </div>
   </div>
 
-  <!-- LOGIN -->
   <div id="login" class="page">
     <div class="auth-container">
       <h1 class="section-title" style="font-size:2.5rem; margin-bottom:0.5rem">RESIDENT ACCESS</h1>
       <p class="section-desc" style="margin:0 auto 1.5rem">
-        Log in to track your requests, or create an account to get started.
       </p>
 
       <div class="auth-tabs">
@@ -320,8 +302,11 @@
         <button class="auth-tab" id="tab-signup" onclick="switchAuth('signup')">Sign Up</button>
       </div>
 
+
       <form class="auth-card" id="login-form" onsubmit="handleLogin(event)">
-        <div class="login-hint">Don't have an account yet? Sign up first.</div>
+        <div class="login-hint">
+          Staff? <a href="admin-login.html">Use the admin login</a>
+        </div>
         <p class="auth-error" id="login-error"></p>
         <div class="form-group">
           <label>Email Address</label>
@@ -335,20 +320,18 @@
           <span class="btn-text">Log In</span>
           <span class="spinner" style="display:none"></span>
         </button>
+        <p class="auth-footer" style="margin-top:0.75rem">
+          <a href="#" onclick="showForgotPassword(); return false;">Forgot password?</a>
+        </p>
         <p class="auth-footer">Don't have an account? <a href="#" onclick="switchAuth('signup'); return false;">Sign up</a></p>
       </form>
+
 
       <form class="auth-card" id="signup-form" style="display:none" onsubmit="handleSignup(event)">
         <p class="auth-error" id="signup-error"></p>
         <div class="form-row">
-          <div class="form-group">
-            <label>First Name</label>
-            <input type="text" id="signup-firstname" placeholder="Juan" required />
-          </div>
-          <div class="form-group">
-            <label>Last Name</label>
-            <input type="text" id="signup-lastname" placeholder="Dela Cruz" required />
-          </div>
+          <div class="form-group"><label>First Name</label><input type="text" id="signup-firstname" placeholder="Juan" required /></div>
+          <div class="form-group"><label>Last Name</label><input type="text" id="signup-lastname" placeholder="Dela Cruz" required /></div>
         </div>
         <div class="form-group">
           <label>Email Address</label>
@@ -368,10 +351,30 @@
         </button>
         <p class="auth-footer">Already have an account? <a href="#" onclick="switchAuth('login'); return false;">Log in</a></p>
       </form>
+
+
+      <form class="auth-card" id="forgot-form" style="display:none" onsubmit="handleForgotPassword(event)">
+        <h3 style="margin-bottom:0.5rem;font-size:1.15rem">Reset Password</h3>
+        <p style="font-size:0.9rem;color:var(--text-muted);margin-bottom:1rem;text-align:left">
+          Enter your email and we’ll send a reset link.
+        </p>
+        <p class="auth-error" id="forgot-error"></p>
+        <div class="form-group">
+          <label>Email Address</label>
+          <input type="email" id="forgot-email" placeholder="you@email.com" required />
+        </div>
+        <button type="submit" class="btn btn-primary submit-btn" id="forgot-btn">
+          <span class="btn-text">Send Reset Link</span>
+          <span class="spinner" style="display:none"></span>
+        </button>
+        <p class="auth-footer">
+          <a href="#" onclick="switchAuth('login'); return false;">Back to Log In</a>
+        </p>
+      </form>
     </div>
   </div>
 
-  <!-- PROFILE -->
+
   <div id="profile" class="page">
     <div style="max-width:800px;margin:0 auto">
       <div class="profile-header">
@@ -386,19 +389,25 @@
           <button class="btn btn-primary" onclick="showPage('request')">New Request</button>
         </div>
       </div>
-
       <div class="section-label" style="margin-bottom:0.75rem">My Requests</div>
       <h2 class="section-title" style="font-size:1.75rem;margin-bottom:1.5rem">TRACK YOUR DOCUMENTS</h2>
-      <div id="my-requests-list">
-        <!-- filled by JS -->
-      </div>
+      <div id="my-requests-list"></div>
     </div>
   </div>
 
-  <!-- TOAST -->
   <div id="toast" class="toast"></div>
 
-  <script src="requests-data.js"></script>
+  <!-- Supabase library -->
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script>
+    // Project URL galing sa Supabase dashboard (Project Settings > Data API)
+    // Publishable key galing sa Project Settings > API Keys
+    window.sb = window.supabase.createClient(
+      'https://jgdhmfxsqoiepftxtbtp.supabase.co',
+      'sb_publishable_Ub3nTwJo6SsGWawYB2aJRQ_QSLmPDwb'
+    );
+  </script>
   <script src="index.js"></script>
+
 </body>
 </html>
