@@ -1,227 +1,529 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
-  <title>Dashboard — Barangay Corregidor Admin</title>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Admin Dashboard | Barangay Corregidor</title>
   <link rel="icon" type="image/png" href="logo-circle.png">
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="dashboard.css">
 </head>
 <body>
   <aside class="sidebar">
-    <div class="sidebar-header">
-      <img src="logo-circle.png" alt="Barangay Corregidor Seal">
-      <h2>Barangay Corregidor <span class="sidebar-subtitle">Admin Panel</span></h2>
+    <div class="sidebar-brand">
+      <img src="logo-circle.png" alt="Logo" class="sidebar-logo" onerror="this.style.display='none'">
+      <div>
+        <div class="brand-title">Barangay Corregidor</div>
+        <div class="brand-sub">ADMIN PANEL</div>
+      </div>
     </div>
-    <ul class="sidebar-menu">
-      <li><a href="dashboard.html" class="sidebar-link selected-link">Dashboard</a></li>
-      <li><a href="requests.html" class="sidebar-link">Requests</a></li>
-      <li><a href="#" class="sidebar-link">Document Templates</a></li>
-      <li><a href="#" class="sidebar-link">Reports</a></li>
-      <li><a href="#" class="sidebar-link">Settings</a></li>
-    </ul>
-    <div class="sidebar-footer">
-      <p class="sidebar-login"> Logged in as <strong class="sidebar-role" id="user-role">Staff Account</strong> </p>
-      <a href="index.html" class="resident-site-link" id="resident-site-link">Resident Website</a>
-      <button class="sidebar-logout-btn" id="logout-btn">Log out</button>
-    </div>
+
+    <nav class="sidebar-nav">
+      <a href="#" class="nav-item active" onclick="showView('dashboard', this); return false;">Dashboard</a>
+      <a href="#" class="nav-item" onclick="showView('requests', this); return false;">Requests</a>
+      <a href="#" class="nav-item" onclick="showView('residents', this); return false;">Residents</a>
+      <a href="#" class="nav-item" onclick="showView('reports', this); return false;">Reports</a>
+    </nav>
+
+    <button class="sidebar-logout" type="button" onclick="adminLogout()">Log Out</button>
   </aside>
 
-  <header class="board-header">
-    <div>
-      <h1 class="request-overview">
-        Requests Overview
-      </h1>
-      <p class="request-desc">
-        Monday, August 17 — new requests waiting for verification.
-      </p>
+  <main class="main">
+    <header class="topbar">
+      <h1 id="page-title">Dashboard</h1>
+      <div class="topbar-user" id="admin-name">Staff Account</div>
+    </header>
+
+    <div id="view-dashboard" class="view active">
+      <section class="stats-row">
+        <div class="stat-card">
+          <div class="stat-num" id="stat-total">0</div>
+          <div class="stat-label">Total Requests</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="stat-pending">0</div>
+          <div class="stat-label">Pending</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="stat-processing">0</div>
+          <div class="stat-label">Processing</div>
+        </div>
+        <div class="stat-card">
+          <div class="stat-num" id="stat-ready">0</div>
+          <div class="stat-label">Completed</div>
+        </div>
+      </section>
+
+      <section class="table-section">
+        <div class="section-head">
+          <h2>Recent Requests</h2>
+          <button class="btn-refresh" type="button" onclick="loadRequests()">Refresh</button>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Document</th>
+                <th>Resident</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="requests-body">
+              <tr><td colspan="5" class="empty">No requests yet</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
     </div>
-    <input type="text" class="board-search" placeholder="Search resident" id="search-input">
-  </header>
 
-  <main>
-    <article class="dash-data-container">
-      <div class="dash-data">
-        <p class="dash-desc"><span class="dash-text" id="stat-total">0</span>Total requests this month</p>
-      </div>
-      <div class="dash-data dash-data--pending">
-        <p class="dash-desc"><span class="dash-text selected-text" id="stat-pending">0</span>Pending review</p>
-      </div>
-      <div class="dash-data dash-data--processing">
-        <p class="dash-desc"><span class="dash-text" id="stat-processing">0</span>In processing</p>
-      </div>
-      <div class="dash-data dash-data--ready">
-        <p class="dash-desc"><span class="dash-text" id="stat-ready">0</span>Ready for pickup</p>
-      </div>
-    </article>
+    <div id="view-requests" class="view">
+      <section class="table-section">
+        <div class="section-head">
+          <h2>All Requests</h2>
+          <div>
+            <button class="btn-refresh" type="button" onclick="loadRequests()">Refresh</button>
+            <button class="btn-clear" type="button" onclick="clearRequests()">Clear History</button>
+          </div>
+        </div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Document</th>
+                <th>Resident</th>
+                <th>Date</th>
+                <th>Status</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="requests-body-2">
+              <tr><td colspan="5" class="empty">No requests yet</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
 
-    <article class="requests-container">
-      <div class="requests-header">
-        <h2 class="header">Pending Requests</h2>
-        <a href="requests.html" class="view-all">All Requests</a>
-      </div>
-      <table class="requests-table">
-        <thead>
-          <tr class="requests-row">
-            <th class="requests-cell">Resident</th>
-            <th class="requests-cell">Document</th>
-            <th class="requests-cell">Date Filed</th>
-            <th class="requests-cell"></th>
-          </tr>
-        </thead>
-        <tbody id="requestsBody"></tbody>
-      </table>
-    </article>
+    <div id="view-residents" class="view">
+      <section class="table-section">
+        <div class="section-head">
+          <h2>Residents</h2>
+          <input type="text" id="resident-search" class="search-input" placeholder="Search name, contact, address" oninput="loadResidents()">
+        </div>
+        <p class="muted" id="resident-count" style="margin-bottom:1rem"></p>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>Name</th>
+                <th>Contact</th>
+                <th>Address</th>
+                <th>Requests</th>
+                <th>Latest Request</th>
+                <th>Action</th>
+              </tr>
+            </thead>
+            <tbody id="residents-body">
+              <tr><td colspan="6" class="empty">No residents yet</td></tr>
+            </tbody>
+          </table>
+        </div>
+      </section>
+    </div>
+
+    <div id="view-reports" class="view">
+      <section class="stats-row three">
+        <div class="stat-card"><div class="stat-num" id="rep-total">0</div><div class="stat-label">Total Requests</div></div>
+        <div class="stat-card"><div class="stat-num" id="rep-pending">0</div><div class="stat-label">Pending</div></div>
+        <div class="stat-card"><div class="stat-num" id="rep-approved">0</div><div class="stat-label">Approved</div></div>
+        <div class="stat-card"><div class="stat-num" id="rep-processing">0</div><div class="stat-label">Processing</div></div>
+        <div class="stat-card"><div class="stat-num" id="rep-done">0</div><div class="stat-label">Completed</div></div>
+        <div class="stat-card"><div class="stat-num" id="rep-rejected">0</div><div class="stat-label">Rejected</div></div>
+      </section>
+
+      <section class="report-grid">
+        <div class="table-section">
+          <h2 class="report-title">Requests by Document</h2>
+          <div id="rep-docs"></div>
+        </div>
+        <div class="table-section">
+          <h2 class="report-title">Requests by Status</h2>
+          <div id="rep-status"></div>
+        </div>
+      </section>
+
+      <section class="table-section" style="margin-top:1rem">
+        <div class="section-head" style="margin-bottom:0">
+          <div>
+            <h2>Export</h2>
+            <p class="muted">Download all requests as a CSV file. It opens in Excel.</p>
+          </div>
+          <button class="btn-refresh" type="button" onclick="exportCsv()">Export CSV</button>
+        </div>
+      </section>
+    </div>
   </main>
 
-  <div class="modal-overlay" id="modalOverlay">
-    <div class="modal">
-      <div class="modal-head">
-        <h2 id="modalTitle">Request details</h2>
-        <button type="button" class="modal-close" id="modalClose" aria-label="Close">✕</button>
+  <div id="view-modal" class="req-modal" style="display:none">
+    <div class="req-modal-backdrop" onclick="closeView()"></div>
+    <div class="req-modal-box">
+      <div class="req-modal-head">
+        <h2 id="vm-title">Request details</h2>
+        <button type="button" class="req-modal-close" onclick="closeView()" aria-label="Close">✕</button>
       </div>
-      <div class="modal-body" id="modalBody"></div>
+      <div id="vm-body"></div>
     </div>
   </div>
 
-  <script src="requests-data.js"></script>
+  <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
+  <script src="supabase.js"></script>
   <script>
-    (function() {
-      const isLoggedIn = localStorage.getItem('isLoggedIn');
-      const role = localStorage.getItem('userRole');
+    var STATUSES = ['Pending', 'Approved', 'Processing', 'Completed', 'Rejected'];
+    var requestsCache = [];
 
-      if (isLoggedIn !== 'true' || role !== 'Staff Account') {
-        window.location.href = 'admin-login.html';
+    function esc(v) {
+      return String(v == null ? '' : v).replace(/[&<>"']/g, function (c) {
+        return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+      });
+    }
+
+    function formatDate(iso) {
+      if (!iso) return '';
+      return new Date(iso).toLocaleDateString('en-PH', { year: 'numeric', month: 'short', day: 'numeric' });
+    }
+
+   
+    function mapRow(row) {
+      return {
+        id: row.id,
+        document: row.document_type,
+        name: row.full_name,
+        age: row.age,
+        civil: row.civil_status,
+        contact: row.contact,
+        email: row.email,
+        address: row.address,
+        purpose: row.purpose,
+        years: row.years,
+        details: row.details || [],
+        proof: row.proof,
+        proofImage: row.proof_image,
+        date: formatDate(row.created_at),
+        status: row.status || 'Pending'
+      };
+    }
+
+    async function fetchRequests() {
+      var res = await db.from('requests').select('*').order('created_at', { ascending: false });
+      if (res.error) {
+        console.error(res.error);
+        alert('Could not load requests: ' + res.error.message);
         return;
       }
+      requestsCache = res.data.map(mapRow);
+    }
 
-      const roleEl = document.getElementById('user-role');
-      if (roleEl) roleEl.textContent = role;
-    })();
+    function getRequests() {
+      return requestsCache;
+    }
 
-    document.getElementById('logout-btn').addEventListener('click', function() {
+    function findRequest(id) {
+      return getRequests().find(function (r) { return String(r.id) === String(id); });
+    }
+
+    function chipClass(s) {
+      if (s === 'Approved') return 'approved';
+      if (s === 'Processing') return 'processing';
+      if (s === 'Completed') return 'completed';
+      if (s === 'Rejected') return 'rejected';
+      if (s === 'Ready for release') return 'ready';
+      if (s === 'Released') return 'released';
+      return 'pending';
+    }
+
+    async function showView(name, el) {
+      document.querySelectorAll('.view').forEach(function (v) { v.classList.remove('active'); });
+      var view = document.getElementById('view-' + name);
+      if (view) view.classList.add('active');
+      document.querySelectorAll('.nav-item').forEach(function (n) { n.classList.remove('active'); });
+      if (el) el.classList.add('active');
+      var titles = { dashboard: 'Dashboard', requests: 'Requests', residents: 'Residents', reports: 'Reports' };
+      document.getElementById('page-title').textContent = titles[name] || 'Dashboard';
+
+      await fetchRequests();
+      if (name === 'dashboard' || name === 'requests') renderRequests();
+      if (name === 'residents') loadResidents();
+      if (name === 'reports') loadReports();
+    }
+
+  
+    function statusSelect(r) {
+      return '<select onchange="updateStatus(\'' + esc(r.id) + '\', this.value)">' +
+        STATUSES.map(function (s) {
+          return '<option value="' + s + '"' + (r.status === s ? ' selected' : '') + '>' + s + '</option>';
+        }).join('') +
+        '</select>';
+    }
+
+    function rowHtml(r, quickButtons) {
+      var quick = '';
+      if (quickButtons && r.status === 'Pending') {
+        quick =
+          '<button type="button" class="btn-approve" onclick="updateStatus(\'' + esc(r.id) + '\', \'Approved\')">Approve</button>' +
+          '<button type="button" class="btn-reject" onclick="updateStatus(\'' + esc(r.id) + '\', \'Rejected\')">Reject</button>';
+      }
+      return (
+        '<tr>' +
+          '<td>' + esc(r.document || '—') + '</td>' +
+          '<td>' + esc(r.name || '—') + '</td>' +
+          '<td>' + esc(r.date || '—') + '</td>' +
+          '<td><span class="chip ' + chipClass(r.status) + '">' + esc(r.status) + '</span></td>' +
+          '<td class="action-cell">' +
+            '<button type="button" class="btn-view" onclick="openView(\'' + esc(r.id) + '\')">View</button>' +
+            quick + statusSelect(r) +
+          '</td>' +
+        '</tr>'
+      );
+    }
+
+    // Kumukuha ng bagong data mula sa Supabase, tapos ipinapakita
+    async function loadRequests() {
+      await fetchRequests();
+      renderRequests();
+    }
+
+    function renderRequests() {
+      var requests = getRequests();
+
+      function count(fn) { return requests.filter(fn).length; }
+      document.getElementById('stat-total').textContent = requests.length;
+      document.getElementById('stat-pending').textContent = count(function (r) { return r.status === 'Pending'; });
+      document.getElementById('stat-processing').textContent = count(function (r) { return r.status === 'Processing'; });
+      document.getElementById('stat-ready').textContent = count(function (r) {
+        return r.status === 'Completed' || r.status === 'Ready for release' || r.status === 'Released';
+      });
+
+      var empty = '<tr><td colspan="5" class="empty">No requests yet</td></tr>';
+      var body1 = document.getElementById('requests-body');
+      var body2 = document.getElementById('requests-body-2');
+      if (body1) body1.innerHTML = requests.length
+        ? requests.slice(0, 5).map(function (r) { return rowHtml(r, true); }).join('') : empty;
+      if (body2) body2.innerHTML = requests.length
+        ? requests.map(function (r) { return rowHtml(r, false); }).join('') : empty;
+    }
+
+   
+    function infoRow(label, value) {
+      return '<div class="req-row"><span>' + esc(label) + '</span><strong>' + esc(value || '—') + '</strong></div>';
+    }
+
+    function residentRows(r) {
+      var html =
+        infoRow('Full name', r.name) +
+        infoRow('Age', r.age) +
+        infoRow('Civil status', r.civil) +
+        infoRow('Contact number', r.contact) +
+        infoRow('Email', r.email) +
+        infoRow('Address', r.address);
+
+      if (!(r.details && r.details.length)) {
+        if (r.years) html += infoRow('Years as resident', r.years);
+        if (r.purpose) html += infoRow('Purpose', r.purpose);
+      }
+      (r.details || []).forEach(function (d) { html += infoRow(d.label, d.value); });
+
+      html += infoRow('Uploaded proof', r.proof);
+      if (r.proofImage) {
+        html += '<img class="req-proof" src="' + esc(r.proofImage) + '" alt="Uploaded proof">';
+      }
+      return html;
+    }
+
+    function openView(id) {
+      var r = findRequest(id);
+      if (!r) { alert('Request not found'); return; }
+
+      document.getElementById('vm-title').textContent = r.name || 'Request details';
+
+      var html =
+        infoRow('Document requested', r.document) +
+        infoRow('Date filed', r.date) +
+        '<div class="req-row"><span>Status</span><strong><span class="chip ' + chipClass(r.status) + '">' + esc(r.status) + '</span></strong></div>' +
+        residentRows(r) +
+        '<div class="req-actions">' +
+        '<button type="button" class="btn-refresh" onclick="closeView()">Close</button>' +
+        '</div>';
+
+      document.getElementById('vm-body').innerHTML = html;
+      document.getElementById('view-modal').style.display = 'flex';
+    }
+
+    function closeView() {
+      document.getElementById('view-modal').style.display = 'none';
+    }
+
+    /* ---------- Residents / Reports ---------- */
+    function loadResidents() {
+      var q = (document.getElementById('resident-search').value || '').toLowerCase().trim();
+      var map = {};
+      var keys = [];
+      getRequests().forEach(function (r) {   // newest first
+        var key = (r.email || '').toLowerCase() || (r.name || '').toLowerCase();
+        if (!key) return;
+        if (!map[key]) {
+          map[key] = { name: r.name, contact: r.contact, address: r.address, email: r.email, count: 0, latest: r };
+          keys.push(key);
+        }
+        map[key].count++;
+      });
+
+      var list = keys.map(function (k) { return map[k]; }).filter(function (p) {
+        return !q || [p.name, p.contact, p.address, p.email].join(' ').toLowerCase().indexOf(q) !== -1;
+      });
+
+      document.getElementById('resident-count').textContent = list.length + ' resident(s)';
+      var body = document.getElementById('residents-body');
+      if (!list.length) {
+        body.innerHTML = '<tr><td colspan="6" class="empty">' + (q ? 'No matching residents' : 'No residents yet') + '</td></tr>';
+        return;
+      }
+      body.innerHTML = list.map(function (p) {
+        return '<tr>' +
+          '<td>' + esc(p.name || '—') + '</td>' +
+          '<td>' + esc(p.contact || '—') + '</td>' +
+          '<td>' + esc(p.address || '—') + '</td>' +
+          '<td>' + p.count + '</td>' +
+          '<td>' + esc(p.latest.document || '—') + '<br><span class="muted">' + esc(p.latest.date || '') + '</span></td>' +
+          '<td class="action-cell"><button type="button" class="btn-view" onclick="openView(\'' + esc(p.latest.id) + '\')">View</button></td>' +
+        '</tr>';
+      }).join('');
+    }
+
+    function normalStatus(s) {
+      return (s === 'Ready for release' || s === 'Released') ? 'Completed' : (s || 'Pending');
+    }
+
+    function barList(el, rows, colorFn) {
+      var max = Math.max.apply(null, rows.map(function (r) { return r[1]; }).concat([1]));
+      el.innerHTML = rows.length ? rows.map(function (r) {
+        return '<div class="bar-row">' +
+          '<div class="bar-label"><span>' + esc(r[0]) + '</span><strong>' + r[1] + '</strong></div>' +
+          '<div class="bar-track"><div class="bar-fill" style="width:' + (r[1] / max * 100) + '%;background:' + colorFn(r[0]) + '"></div></div>' +
+        '</div>';
+      }).join('') : '<p class="muted">No data yet.</p>';
+    }
+
+    function loadReports() {
+      var requests = getRequests();
+      var byStatus = {};
+      var byDoc = {};
+      requests.forEach(function (r) {
+        var s = normalStatus(r.status);
+        byStatus[s] = (byStatus[s] || 0) + 1;
+        var d = r.document || 'Unknown';
+        byDoc[d] = (byDoc[d] || 0) + 1;
+      });
+
+      document.getElementById('rep-total').textContent = requests.length;
+      document.getElementById('rep-pending').textContent = byStatus.Pending || 0;
+      document.getElementById('rep-approved').textContent = byStatus.Approved || 0;
+      document.getElementById('rep-processing').textContent = byStatus.Processing || 0;
+      document.getElementById('rep-done').textContent = byStatus.Completed || 0;
+      document.getElementById('rep-rejected').textContent = byStatus.Rejected || 0;
+
+      var docRows = Object.keys(byDoc).map(function (k) { return [k, byDoc[k]]; })
+        .sort(function (a, b) { return b[1] - a[1]; });
+      barList(document.getElementById('rep-docs'), docRows, function () { return '#2563eb'; });
+
+      var colors = { Pending: '#b7c1de', Approved: '#4ade80', Processing: '#6f97f5', Completed: '#2dd4bf', Rejected: '#f87171' };
+      var statusRows = STATUSES.map(function (s) { return [s, byStatus[s] || 0]; });
+      barList(document.getElementById('rep-status'), statusRows, function (s) { return colors[s]; });
+    }
+
+    function exportCsv() {
+      var requests = getRequests();
+      if (!requests.length) { alert('No requests to export.'); return; }
+      var cols = [
+        ['Request ID', 'id'], ['Document', 'document'], ['Name', 'name'], ['Age', 'age'],
+        ['Civil Status', 'civil'], ['Contact', 'contact'], ['Email', 'email'],
+        ['Address', 'address'], ['Purpose', 'purpose'], ['Date Filed', 'date'], ['Status', 'status']
+      ];
+      function cell(v) { return '"' + String(v == null ? '' : v).replace(/"/g, '""') + '"'; }
+      var lines = [cols.map(function (c) { return cell(c[0]); }).join(',')];
+      requests.forEach(function (r) {
+        lines.push(cols.map(function (c) { return cell(r[c[1]]); }).join(','));
+      });
+      var blob = new Blob(['\ufeff' + lines.join('\r\n')], { type: 'text/csv;charset=utf-8;' });
+      var a = document.createElement('a');
+      a.href = URL.createObjectURL(blob);
+      a.download = 'barangay-requests.csv';
+      document.body.appendChild(a);
+      a.click();
+      document.body.removeChild(a);
+    }
+
+    async function updateStatus(id, status) {
+      var res = await db.from('requests').update({ status: status }).eq('id', id);
+      if (res.error) {
+        console.error(res.error);
+        alert('Could not update status: ' + res.error.message);
+        return;
+      }
+      await fetchRequests();
+      renderRequests();
+      loadReports();
+    }
+
+    async function clearRequests() {
+      if (!confirm('Delete ALL request history? This cannot be undone.')) return;
+      var res = await db.from('requests').delete().not('id', 'is', null);
+      if (res.error) {
+        console.error(res.error);
+        alert('Could not clear requests: ' + res.error.message);
+        return;
+      }
+      await fetchRequests();
+      renderRequests();
+    }
+
+    async function adminLogout() {
+      try { await db.auth.signOut(); } catch (e) { console.error(e); }
+
       localStorage.removeItem('isLoggedIn');
       localStorage.removeItem('userEmail');
       localStorage.removeItem('userRole');
-      window.location.href = 'admin-login.html';
-    });
+      localStorage.removeItem('userName');
 
-    document.getElementById('resident-site-link').addEventListener('click', function(e) {
-      e.preventDefault();
-      const session = JSON.parse(localStorage.getItem('residentSession') || 'null');
-
+      var session = null;
+      try { session = JSON.parse(localStorage.getItem('residentSession') || 'null'); } catch (e) {}
       if (session) {
-        Object.entries(session).forEach(([key, value]) => localStorage.setItem(key, value));
-      } else {
-        ['isLoggedIn', 'userEmail', 'userRole', 'userName'].forEach(key => localStorage.removeItem(key));
+        Object.keys(session).forEach(function (k) {
+          if (session[k] != null) localStorage.setItem(k, session[k]);
+        });
       }
-
       localStorage.removeItem('residentSession');
-      window.location.href = 'index.html';
-    });
-
-    const body = document.getElementById('requestsBody');
-    const overlay = document.getElementById('modalOverlay');
-    const modalTitle = document.getElementById('modalTitle');
-    const modalBody = document.getElementById('modalBody');
-    let currentFilter = '';
-
-    function renderStats(all) {
-      document.getElementById('stat-total').textContent = all.length;
-      document.getElementById('stat-pending').textContent = all.filter(r => r.status === 'pending').length;
-      document.getElementById('stat-processing').textContent = all.filter(r => r.status === 'processing').length;
-      document.getElementById('stat-ready').textContent = all.filter(r => r.status === 'ready').length;
+      window.location.href = 'admin-login.html';
     }
 
-    function renderTable() {
-      const all = getRequests();
-      renderStats(all);
+    document.addEventListener('keydown', function (e) {
+      if (e.key === 'Escape') closeView();
+    });
 
-      let pending = all.filter(r => r.status === 'pending');
-      if (currentFilter) {
-        const q = currentFilter.toLowerCase();
-        pending = pending.filter(r => (r.firstName + ' ' + r.lastName).toLowerCase().includes(q));
-      }
+    (async function () {
+      var loggedIn = localStorage.getItem('isLoggedIn') === 'true';
+      var role = localStorage.getItem('userRole');
+      var sessionRes = await db.auth.getSession();
 
-      if (pending.length === 0) {
-        body.innerHTML = '<tr><td colspan="4" class="empty-state">No pending requests right now.</td></tr>';
+      if (!loggedIn || role !== 'Staff Account' || !sessionRes.data.session) {
+        window.location.href = 'admin-login.html';
         return;
       }
-
-      body.innerHTML = pending.map(r => `
-        <tr class="requests-row">
-          <td class="requests-cell requests-resident">${r.firstName} ${r.lastName}</td>
-          <td class="requests-cell requests-document">${r.docType}</td>
-          <td class="requests-cell requests-date">${r.dateFiled}</td>
-          <td class="view-cell">
-            <a href="#" class="view" data-id="${r.id}">View</a>
-          </td>
-        </tr>
-      `).join('');
-    }
-
-    function openModal(req) {
-      modalTitle.textContent = `${req.firstName} ${req.lastName}`;
-      const verified = isVerifiedResident(req.email);
-
-      modalBody.innerHTML = `
-        <div class="verify-banner ${verified ? 'verified' : 'unverified'}">
-          ${verified ? '✓ Matches a registered resident account' : '⚠ No matching registered resident account found'}
-        </div>
-        <div class="modal-row"><span>Document requested</span><strong>${req.docType}</strong></div>
-        <div class="modal-row"><span>Date filed</span><strong>${req.dateFiled}</strong></div>
-        <div class="modal-row"><span>Address</span><strong>${req.address}</strong></div>
-        <div class="modal-row"><span>Contact number</span><strong>${req.contact}</strong></div>
-        <div class="modal-row"><span>Email</span><strong>${req.email}</strong></div>
-        <div class="modal-row"><span>Purpose</span><strong>${req.purpose || '—'}</strong></div>
-        <div class="modal-row"><span>Uploaded proof</span><strong>${req.proof || '—'}</strong></div>
-        ${req.proofImage ? `<img src="${req.proofImage}" alt="Uploaded proof" style="width:100%;border-radius:10px;margin-top:0.75rem;display:block;" />` : ''}
-        <div class="modal-actions">
-          <button type="button" class="btn-reject" id="rejectBtn">Reject</button>
-          <button type="button" class="btn-accept" id="acceptBtn">Accept</button>
-        </div>
-      `;
-
-      document.getElementById('acceptBtn').addEventListener('click', () => {
-        updateRequestStatus(req.id, 'processing');
-        closeModal();
-        renderTable();
-      });
-      document.getElementById('rejectBtn').addEventListener('click', () => {
-        if (confirm('Reject this request? The resident will need to file a new request.')) {
-          updateRequestStatus(req.id, 'rejected');
-          closeModal();
-          renderTable();
-        }
-      });
-
-      overlay.classList.add('open');
-    }
-
-    function closeModal() {
-      overlay.classList.remove('open');
-    }
-
-    body.addEventListener('click', (e) => {
-      const link = e.target.closest('a[data-id]');
-      if (!link) return;
-      e.preventDefault();
-      const req = getRequests().find(r => r.id === link.dataset.id);
-      if (req) openModal(req);
-    });
-
-    document.getElementById('modalClose').addEventListener('click', closeModal);
-    overlay.addEventListener('click', (e) => { if (e.target === overlay) closeModal(); });
-
-    document.getElementById('search-input').addEventListener('input', (e) => {
-      currentFilter = e.target.value;
-      renderTable();
-    });
-
-    renderTable();
+      document.getElementById('admin-name').textContent =
+        localStorage.getItem('userName') || 'Staff Account';
+      await loadRequests();
+    })();
   </script>
 </body>
 </html>
