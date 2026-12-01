@@ -1,11 +1,3 @@
-// requests-data.js
-// Shared data layer for the admin dashboard + requests page.
-// This is a localStorage stand-in for the "requests" table that will
-// live in MySQL once the Java Servlet backend is wired up. Every
-// function here maps to a future servlet call:
-//   getRequests()          -> GET  /getAllRequests
-//   updateRequestStatus()  -> POST /updateRequestStatus
-//   addRequest()           -> POST /submitRequest
 
 const REQUESTS_KEY = 'barangayRequests';
 
@@ -47,18 +39,6 @@ function seedRequestsIfEmpty() {
       proof: 'senior_id_ramon.jpg',
       dateFiled: 'Aug 16, 2026',
       status: 'processing'
-    },
-    {
-      id: 'REQ-0004',
-      firstName: 'Liza', lastName: 'Fernandez',
-      email: 'liza.fernandez@email.com',
-      address: '21 Aguinaldo St., Barangay Corregidor',
-      contact: '0920 456 7890',
-      docType: 'Facilities & Properties Request',
-      purpose: 'Barangay court reservation for community event',
-      proof: '—',
-      dateFiled: 'Aug 16, 2026',
-      status: 'ready'
     },
     {
       id: 'REQ-0005',
@@ -112,9 +92,7 @@ function updateRequestStatus(id, newStatus) {
   }
 }
 
-// Cross-checks a request's email against accounts created through the
-// resident sign-up form, so staff can see whether it's really coming
-// from a registered Corregidor resident before accepting it.
+
 function isVerifiedResident(email) {
   const users = JSON.parse(localStorage.getItem('registeredUsers') || '[]');
   return users.some(u => u.email === (email || '').toLowerCase());
