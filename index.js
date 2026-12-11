@@ -1,6 +1,10 @@
 
 var db = window.sb;
 
+
+var MAX_ID_MB = 5;
+var ALLOWED_ID_TYPES = ['image/jpeg', 'image/png'];
+
 function showToast(msg, type) {
   type = type || 'success';
   var toast = document.getElementById('toast');
@@ -28,6 +32,7 @@ function setButtonLoading(btn, on) {
 function delay(ms) {
   return new Promise(function (r) { setTimeout(r, ms); });
 }
+
 
 function friendlyError(err) {
   var msg = (err && err.message) ? err.message : 'May error. Subukan ulit.';
@@ -78,9 +83,35 @@ document.querySelectorAll('.nav-link').forEach(function (link) {
   });
 });
 
+function validateIdFile(file) {
+  if (!file) return '';
+  if (ALLOWED_ID_TYPES.indexOf(file.type) === -1) {
+    return 'JPG o PNG lang ang pwede.';
+  }
+  if (file.size > MAX_ID_MB * 1024 * 1024) {
+    return 'Masyadong malaki ang file. Hanggang ' + MAX_ID_MB + ' MB lang.';
+  }
+  return '';
+}
+
 function updateFileName(input) {
   var el = document.getElementById('file-name');
-  if (el) el.textContent = input.files[0] ? input.files[0].name : 'No file chosen';
+  var file = input.files[0];
+
+  if (!file) {
+    if (el) el.textContent = 'No file chosen';
+    return;
+  }
+
+  var err = validateIdFile(file);
+  if (err) {
+    input.value = '';
+    if (el) el.textContent = 'No file chosen';
+    showToast(err, 'error');
+    return;
+  }
+
+  if (el) el.textContent = file.name;
 }
 
 function switchAuth(mode) {
@@ -176,7 +207,6 @@ async function handleLogin(e) {
     var displayName = email.split('@')[0];
     var role = 'Resident';
 
-    // Kunin ang profile (name + role). Gumagana kahit "name" o "full_name" ang column.
     var profileRes = await db.from('profiles').select('*').eq('id', user.id).maybeSingle();
     if (profileRes.error) console.warn('Profile lookup error:', profileRes.error.message);
     if (profileRes.data) {
@@ -242,7 +272,7 @@ async function handleSignup(e) {
     var session = result.data.session;
     var displayName = (first + ' ' + last).trim() || 'Resident';
 
-    // Kapag may email na pala dati (naka-ON ang Confirm email), walang identities
+   
     if (user && user.identities && user.identities.length === 0) {
       throw new Error('already registered');
     }
@@ -267,7 +297,7 @@ async function handleSignup(e) {
       }
     }
 
-   
+
     if (!session) {
       showToast('Check your email para i-confirm ang account, tapos mag-log in.');
       switchAuth('login');
@@ -294,6 +324,7 @@ async function handleSignup(e) {
     setButtonLoading(btn, false);
   }
 }
+
 
 
 async function handleForgotPassword(e) {
@@ -325,6 +356,7 @@ async function handleForgotPassword(e) {
 }
 
 
+
 async function handleLogout() {
   if (db) {
     try { await db.auth.signOut(); } catch (e) { console.warn(e); }
@@ -338,7 +370,6 @@ async function handleLogout() {
   showPage('home');
   showToast('Logged out successfully');
 }
-
 
 
 async function renderMyRequests() {
@@ -429,7 +460,7 @@ async function renderMyRequests() {
   container.innerHTML = html;
 }
 
-// Para gumana kahit "pending" (lowercase) ang nasa database
+
 function normalizeStatus(s) {
   if (!s) return 'Pending';
   var t = String(s).trim().toLowerCase();
@@ -597,6 +628,14 @@ async function handleSubmit(e) {
   try {
     var fileInput = document.getElementById('file-upload');
     var file = fileInput && fileInput.files[0];
+
+    // Siguraduhin na tama ang format at laki ng ID bago ituloy
+    var fileErr = validateIdFile(file);
+    if (fileErr) {
+      showToast(fileErr, 'error');
+      return;
+    }
+
     var proofImage = await readProofImage(file);
 
     var docType = val('req-doctype');
@@ -606,7 +645,7 @@ async function handleSubmit(e) {
     var email = val('req-email') || localStorage.getItem('userEmail') || '';
     var purpose = val('req-purpose') || '';
 
-    // I-save sa Supabase
+  
     var savedToDb = false;
     if (db) {
       try {
