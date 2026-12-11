@@ -12,7 +12,7 @@
 </head>
 <body class="no-sidebar">
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
-<script src="supabase.js"></script>
+  <script src="supabase.js"></script>
   <div class="admin-login-wrap">
     <div class="admin-login-card">
       <div class="badge">Staff Access Only</div>
@@ -39,35 +39,62 @@
   </div>
 
   <script>
+    
+    const STAFF_EMAILS = ['staff@barangay.gov'];
 
-    const STAFF_ACCOUNT = { email: 'staff@barangay.gov', password: 'admin123', name: 'Staff Account' };
+    const form = document.getElementById('admin-login-form');
+    const errorEl = document.getElementById('admin-login-error');
+    const submitBtn = form.querySelector('button[type="submit"]');
 
-    document.getElementById('admin-login-form').addEventListener('submit', function (e) {
+    form.addEventListener('submit', async function (e) {
       e.preventDefault();
-      const email = document.getElementById('admin-email').value.trim().toLowerCase();
-      const password = document.getElementById('admin-password').value;
-      const errorEl = document.getElementById('admin-login-error');
       errorEl.textContent = '';
 
-      if (email !== STAFF_ACCOUNT.email || password !== STAFF_ACCOUNT.password) {
-        errorEl.textContent = 'Incorrect staff email or password.';
-        return;
-      }
+      const email = document.getElementById('admin-email').value.trim().toLowerCase();
+      const password = document.getElementById('admin-password').value;
 
-      if (localStorage.getItem('userRole') === 'Resident') {
-        localStorage.setItem('residentSession', JSON.stringify({
-          isLoggedIn: localStorage.getItem('isLoggedIn'),
-          userEmail: localStorage.getItem('userEmail'),
-          userRole: localStorage.getItem('userRole'),
-          userName: localStorage.getItem('userName')
-        }));
-      }
+      submitBtn.disabled = true;
+      submitBtn.textContent = 'Logging in...';
 
-      localStorage.setItem('isLoggedIn', 'true');
-      localStorage.setItem('userEmail', email);
-      localStorage.setItem('userRole', 'Staff Account');
-      localStorage.setItem('userName', STAFF_ACCOUNT.name);
-      window.location.href = 'dashboard.html';
+      try {
+       
+        const result = await db.auth.signInWithPassword({ email: email, password: password });
+        if (result.error) throw new Error(result.error.message);
+
+        const user = result.data.user;
+
+        let isStaff = STAFF_EMAILS.indexOf(email) !== -1;
+        const profileRes = await db.from('profiles').select('*').eq('id', user.id).maybeSingle();
+        if (profileRes.data) {
+          const role = String(profileRes.data.role || '').toLowerCase();
+          if (role === 'admin' || role === 'staff') isStaff = true;
+        }
+
+        if (!isStaff) {
+          await db.auth.signOut();
+          throw new Error('NOT_STAFF');
+        }
+
+        localStorage.setItem('isLoggedIn', 'true');
+        localStorage.setItem('userEmail', email);
+        localStorage.setItem('userRole', 'Staff Account');
+        localStorage.setItem('userName', 'Staff Account');
+        window.location.href = 'dashboard.html';
+      } catch (err) {
+        const msg = (err && err.message) ? err.message : '';
+        if (msg === 'NOT_STAFF') {
+          errorEl.textContent = 'This account does not have staff access.';
+        } else if (msg.indexOf('Invalid login credentials') !== -1) {
+          errorEl.textContent = 'Incorrect staff email or password.';
+        } else if (msg.indexOf('Failed to fetch') !== -1) {
+          errorEl.textContent = 'Cannot connect to the server. Check your internet.';
+        } else {
+          errorEl.textContent = msg || 'Login failed. Please try again.';
+        }
+      } finally {
+        submitBtn.disabled = false;
+        submitBtn.textContent = 'Log In';
+      }
     });
   </script>
 </body>
