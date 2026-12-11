@@ -277,9 +277,10 @@
           <label>Upload Supporting ID / Proof</label>
           <div class="file-input-wrap">
             <label class="file-btn" for="file-upload">Choose File</label>
-            <input type="file" id="file-upload" onchange="updateFileName(this)" />
+            <input type="file" id="file-upload" accept=".jpg,.jpeg,.png,image/jpeg,image/png" onchange="updateFileName(this)" />
             <span class="file-name" id="file-name">No file chosen</span>
           </div>
+          <p class="form-note" style="text-align:left;margin-top:0.5rem">Allowed: JPG or PNG only, up to 5 MB.</p>
         </div>
 
         <button type="submit" class="btn btn-primary submit-btn" id="submit-btn">
@@ -397,11 +398,10 @@
 
   <div id="toast" class="toast"></div>
 
-  <!-- Supabase library -->
+
   <script src="https://cdn.jsdelivr.net/npm/@supabase/supabase-js@2"></script>
   <script>
-    // Project URL galing sa Supabase dashboard (Project Settings > Data API)
-    // Publishable key galing sa Project Settings > API Keys
+
     window.sb = window.supabase.createClient(
       'https://jgdhmfxsqoiepftxtbtp.supabase.co',
       'sb_publishable_Ub3nTwJo6SsGWawYB2aJRQ_QSLmPDwb'
